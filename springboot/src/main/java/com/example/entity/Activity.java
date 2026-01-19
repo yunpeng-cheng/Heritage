@@ -1,8 +1,11 @@
 package com.example.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor
@@ -14,9 +17,9 @@ public class Activity {
     /**名称 */
     private String name;
     /**开始时间 */
-    private String startTime;
+    private LocalDateTime startTime;
     /**结束时间 */
-    private String endTime;
+    private LocalDateTime endTime;
     /**图片 */
     private String img;
     /**简介 */
@@ -26,6 +29,6 @@ public class Activity {
     /**报名人数 */
     private Integer num;
     /**状态 */
-    private String status;
+    private int status;
 
 }

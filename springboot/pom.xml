@@ -57,6 +57,12 @@
                 </exclusion>
             </exclusions>
         </dependency>
+        <!-- Quartz定时任务依赖 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-quartz</artifactId>
+        </dependency>
+<!--        &lt;!&ndash; Mybatis-Plus &ndash;&gt;-->
 <!--        <dependency>-->
 <!--            <groupId>com.baomidou</groupId>-->
 <!--            <artifactId>mybatis-plus-boot-starter</artifactId>-->

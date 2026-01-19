@@ -42,7 +42,12 @@
           </template>
         </el-table-column>
         <el-table-column prop="categoryName" label="分类"></el-table-column>
-        <el-table-column prop="time" label="时间"></el-table-column>
+        <el-table-column prop="time" label="时间"
+          ><template #default="scope">
+            <!-- 核心：替换T为空格，兼容ISO格式 → YYYY-MM-DD HH:mm:ss -->
+            {{ scope.row.time ? scope.row.time.replace("T", " ") : "——" }}
+          </template></el-table-column
+        >
         <el-table-column
           show-overflow-tooltip
           prop="description"

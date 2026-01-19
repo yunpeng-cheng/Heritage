@@ -79,5 +79,30 @@
         where id = #{id}
 
     </update>
+    <!-- 更新为「未开始」状态：now < start_time 且 状态不是已取消/已结束 -->
+    <update id="updateStatusToNotStart" parameterType="java.time.LocalDateTime">
+        UPDATE `activity`
+        SET status = 0
+        WHERE start_time &gt; #{now}
+          AND status != 2
+    </update>
+
+    <!-- 更新为「进行中」状态：start_time ≤ now < end_time 且 状态不是已取消 -->
+    <update id="updateStatusToOngoing" parameterType="java.time.LocalDateTime">
+        UPDATE `activity`
+        SET status = 1
+        WHERE start_time &lt;= #{now}
+        AND end_time &gt; #{now}
+
+    </update>
+
+    <!-- 更新为「已结束」状态：now ≥ end_time 且 状态不是已取消 -->
+    <update id="updateStatusToEnded" parameterType="java.time.LocalDateTime">
+        UPDATE `activity`
+        SET status = 2
+        WHERE end_time &lt;= #{now}
+
+    </update>
+
 
 </mapper>

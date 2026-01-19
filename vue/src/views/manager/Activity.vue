@@ -45,8 +45,19 @@
             ></el-image>
           </template>
         </el-table-column>
-        <el-table-column prop="startTime" label="开始时间"></el-table-column>
-        <el-table-column prop="endTime" label="结束时间"></el-table-column>
+        <el-table-column label="开始时间">
+          <template #default="scope">
+            <!-- 核心：替换T为空格，兼容ISO格式 → YYYY-MM-DD HH:mm:ss -->
+            {{
+              scope.row.startTime ? scope.row.startTime.replace("T", " ") : "——"
+            }}
+          </template>
+        </el-table-column>
+        <el-table-column label="结束时间">
+          <template #default="scope">
+            {{ scope.row.endTime ? scope.row.endTime.replace("T", " ") : "——" }}
+          </template>
+        </el-table-column>
         <el-table-column
           prop="introduce"
           label="简介"
@@ -65,15 +76,9 @@
         <el-table-column prop="num" label="报名人数"></el-table-column>
         <el-table-column prop="status" label="状态">
           <template v-slot="scope">
-            <el-tag type="primary" v-if="scope.row.status === '报名中'"
-              >报名中</el-tag
-            >
-            <el-tag type="success" v-if="scope.row.status === '进行中'"
-              >进行中</el-tag
-            >
-            <el-tag type="danger" v-if="scope.row.status === '已结束'"
-              >已结束</el-tag
-            >
+            <el-tag type="primary" v-if="scope.row.status === 0">报名中</el-tag>
+            <el-tag type="success" v-if="scope.row.status === 1">进行中</el-tag>
+            <el-tag type="danger" v-if="scope.row.status === 2">已结束</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="100" fixed="right">
@@ -161,7 +166,7 @@
             type="datetime"
             placeholder="时间"
             format="YYYY-MM-DD HH:mm:ss"
-            value-format="YYYY-MM-DD HH:mm:ss"
+            value-format="YYYY-MM-DDTHH:mm:ss"
           />
         </el-form-item>
         <el-form-item prop="endTime" label="结束时间">
@@ -171,7 +176,7 @@
             type="datetime"
             placeholder="时间"
             format="YYYY-MM-DD HH:mm:ss"
-            value-format="YYYY-MM-DD HH:mm:ss"
+            value-format="YYYY-MM-DDTHH:mm:ss"
           />
         </el-form-item>
         <el-form-item prop="introduce" label="简介">
@@ -236,6 +241,7 @@ import { Delete, Edit } from "@element-plus/icons-vue";
 import "@wangeditor/editor/dist/css/style.css"; // 引入 css
 import { onBeforeUnmount, shallowRef } from "vue";
 import { Editor, Toolbar } from "@wangeditor/editor-for-vue";
+import dayjs from "dayjs";
 
 const data = reactive({
   user: JSON.parse(localStorage.getItem("xm-user") || "{}"),
@@ -405,6 +411,33 @@ const handleSelectionChange = (rows) => {
 const reset = () => {
   data.name = null;
   load();
+};
+const formatDateTime = (row, column) => {
+  // 获取当前列对应的时间值（startTime/endTime）
+  const timeStr = row[column.prop];
+  // 空值处理
+  if (!timeStr) return "——";
+
+  try {
+    // 兼容前端绑定的ISO格式（YYYY-MM-DDTHH:mm:ss），替换T为空格
+    const formatStr = timeStr.replace("T", " ");
+    // 解析为Date对象（兼容各种时间格式）
+    const date = new Date(formatStr);
+
+    // 格式化：YYYY-MM-DD HH:mm:ss（补零处理）
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    const hours = String(date.getHours()).padStart(2, "0");
+    const minutes = String(date.getMinutes()).padStart(2, "0");
+    const seconds = String(date.getSeconds()).padStart(2, "0");
+
+    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+  } catch (e) {
+    // 解析失败时返回原始值（避免页面报错）
+    console.warn("时间格式化失败：", timeStr, e);
+    return timeStr;
+  }
 };
 
 load();

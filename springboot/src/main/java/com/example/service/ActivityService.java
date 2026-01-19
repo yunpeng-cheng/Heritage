@@ -6,7 +6,9 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -17,7 +19,7 @@ public class ActivityService {
 
     public void add(Activity activity) {
         activity.setNum(0);
-        activity.setStatus("报名中");
+        activity.setStatus(0);
         activityMapper.insert(activity);
     }
 
@@ -49,5 +51,28 @@ public class ActivityService {
         return PageInfo.of(list);
     }
 
+    /**
+     * 更新活动为未开始状态
+     * @param now 当前时间
+     * @return 受影响行数
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public int updateStatusToNotStart(LocalDateTime now){return activityMapper.updateStatusToNotStart(now);};
+
+    /**
+     * 更新活动为进行中状态
+     * @param now 当前时间
+     * @return 受影响行数
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public int updateStatusToOngoing(LocalDateTime now){return activityMapper.updateStatusToOngoing(now);};
+
+    /**
+     * 更新活动为已结束状态
+     * @param now 当前时间
+     * @return 受影响行数
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public int updateStatusToEnded(LocalDateTime now){return activityMapper.updateStatusToEnded(now);};
 }
 
