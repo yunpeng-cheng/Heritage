@@ -1,0 +1,144 @@
+.login-container {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #7eb1e4 0%, #e9ecef 100%);
+  font-family: "Microsoft YaHei", "SimSun", sans-serif;
+}
+
+.login-box {
+  width: 420px;
+  padding: 45px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  background-color: #dfeef6;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e9ecef;
+}
+
+.login-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 5px;
+  font-family: "SimSun", serif;
+}
+
+.logo-subtext {
+  font-size: 14px;
+  color: #666666;
+  font-style: italic;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 26px;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #000000;
+  letter-spacing: 2px;
+  font-family: "SimSun", serif;
+}
+
+.el-form-item {
+  margin-bottom: 20px;
+}
+
+.el-input {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  transition: all 0.3s ease;
+}
+
+.el-input:hover {
+  border-color: #181717;
+  box-shadow: 0 0 0 2px rgba(230, 0, 0, 0.1);
+}
+
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 2px rgba(230, 0, 0, 0.2);
+}
+
+.el-button {
+  border-radius: 8px;
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+.el-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(230, 0, 0, 0.3);
+}
+
+.el-button--primary {
+  background-color: #448bff;
+  border-color: #448bff;
+}
+
+.el-button--primary:hover {
+  background-color: #1770ff;
+  border-color: #1770ff;
+}
+
+.el-button--text {
+  color: #090909;
+}
+
+.el-button--text:hover {
+  color: #1770ff;
+}
+
+.link-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.link-container a {
+  color: #000000;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.link-container a:hover {
+  color: #1770ff;
+  text-decoration: underline;
+}
+
+/* 注册页面特殊样式 */
+.register-box .link-container {
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    width: 90%;
+    padding: 30px;
+  }
+
+  .logo-text {
+    font-size: 20px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+}

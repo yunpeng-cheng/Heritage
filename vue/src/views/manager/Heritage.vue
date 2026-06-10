@@ -25,6 +25,7 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" />
+        <el-table-column prop="id" label="ID"></el-table-column>
         <el-table-column prop="heritageName" label="名称"></el-table-column>
         <el-table-column prop="img" label="图片">
           <template #default="scope">

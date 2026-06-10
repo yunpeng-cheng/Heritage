@@ -24,6 +24,7 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" />
+        <el-table-column prop="id" label="ID" />
         <el-table-column prop="username" label="账号" />
         <el-table-column prop="avatar" label="头像">
           <template v-slot="scope">

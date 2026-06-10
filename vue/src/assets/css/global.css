@@ -23,3 +23,28 @@ a {
 .myEff {
     max-width: 500px;
 }
+
+.line1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.line2 {
+    word-break: break-all;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    /* 超出几行省略 */
+    overflow: hidden;
+}
+
+/* 放大效果 */
+.item {
+    transition: all 0.5s;
+}
+
+.item:hover {
+    transform: scale(1.05);
+}

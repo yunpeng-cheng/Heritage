@@ -1,17 +1,11 @@
 <template>
   <div class="login-container">
     <div class="login-box">
-      <div
-        style="
-          font-weight: bold;
-          font-size: 24px;
-          text-align: center;
-          margin-bottom: 30px;
-          color: #c64130;
-        "
-      >
-        欢 迎 登 录
+      <div class="logo">
+        <div class="logo-text">非遗文化传承系统</div>
+        <div class="logo-subtext">Intangible Cultural Heritage System</div>
       </div>
+      <div class="title">欢 迎 登 录</div>
       <el-form ref="formRef" :model="data.form" :rules="data.rules">
         <el-form-item prop="username">
           <el-input
@@ -30,24 +24,22 @@
             placeholder="请输入密码"
           ></el-input>
         </el-form-item>
-        <el-form-item prop="role">
-          <el-select size="large" v-model="data.form.role">
-            <el-option value="ADMIN" label="管理员"></el-option>
-            <el-option value="USER" label="普通用户"></el-option>
-          </el-select>
-        </el-form-item>
         <el-form-item>
           <el-button
             size="large"
             type="primary"
             style="width: 100%"
-            color="#c64130"
             @click="login"
             >登 录</el-button
           >
         </el-form-item>
-        <div style="text-align: right">
-          还没有账号？请 <a href="/register">注册</a>
+        <div class="link-container">
+          <a href="/adminLogin">管理员登录</a>
+          <div>
+            <a href="/forgotPassword">忘记密码</a>
+            <span style="margin: 0 10px">|</span>
+            <a href="/register">还没有账号？请注册</a>
+          </div>
         </div>
       </el-form>
     </div>
@@ -62,8 +54,7 @@ import { ElMessage } from "element-plus";
 import router from "@/router/index.js";
 
 const data = reactive({
-  dialogVisible: true,
-  form: { role: "ADMIN" },
+  form: { role: "USER" },
   rules: {
     username: [{ required: true, message: "请输入账号", trigger: "blur" }],
     password: [{ required: true, message: "请输入密码", trigger: "blur" }],
@@ -81,12 +72,8 @@ const login = () => {
           ElMessage.success("登录成功");
           // 存储用户信息到浏览器的缓存
           localStorage.setItem("xm-user", JSON.stringify(res.data));
-          // 判断用户角色，跳转到不同的页面
-          if (data.form.role === "ADMIN") {
-            router.push("/manager/home");
-          } else if (data.form.role === "USER") {
-            router.push("/front/home");
-          }
+          // 跳转到用户首页
+          router.push("/front/home");
         } else {
           ElMessage.error(res.msg);
         }
@@ -97,22 +84,5 @@ const login = () => {
 </script>
 
 <style scoped>
-.login-container {
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(to top, #d57f7f, #e7868e, #ea9191);
-}
-.login-box {
-  width: 350px;
-  padding: 30px;
-  border-radius: 5px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  background-color: rgba(255, 255, 255, 0.5);
-}
-login-button {
-  color: #c64130;
-}
+@import "@/assets/css/auth.css";
 </style>

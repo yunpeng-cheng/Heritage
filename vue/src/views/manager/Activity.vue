@@ -48,14 +48,12 @@
         <el-table-column label="开始时间">
           <template #default="scope">
             <!-- 核心：替换T为空格，兼容ISO格式 → YYYY-MM-DD HH:mm:ss -->
-            {{
-              scope.row.startTime ? scope.row.startTime.replace("T", " ") : "——"
-            }}
+            {{ scope.row.startTime }}
           </template>
         </el-table-column>
         <el-table-column label="结束时间">
           <template #default="scope">
-            {{ scope.row.endTime ? scope.row.endTime.replace("T", " ") : "——" }}
+            {{ scope.row.endTime }}
           </template>
         </el-table-column>
         <el-table-column
@@ -166,7 +164,7 @@
             type="datetime"
             placeholder="时间"
             format="YYYY-MM-DD HH:mm:ss"
-            value-format="YYYY-MM-DDTHH:mm:ss"
+            value-format="YYYY-MM-DD HH:mm:ss"
           />
         </el-form-item>
         <el-form-item prop="endTime" label="结束时间">
@@ -176,7 +174,7 @@
             type="datetime"
             placeholder="时间"
             format="YYYY-MM-DD HH:mm:ss"
-            value-format="YYYY-MM-DDTHH:mm:ss"
+            value-format="YYYY-MM-DD HH:mm:ss"
           />
         </el-form-item>
         <el-form-item prop="introduce" label="简介">

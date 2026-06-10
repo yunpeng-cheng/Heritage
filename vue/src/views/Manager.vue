@@ -54,17 +54,39 @@
             <el-icon><HomeFilled /></el-icon>
             <span>系统首页</span>
           </el-menu-item>
+          <el-menu-item index="/manager/data">
+            <el-icon><DataLine /></el-icon>
+            <span>数据统计</span>
+          </el-menu-item>
+          <el-menu-item index="/manager/contentGenerate">
+            <el-icon><Sparkles /></el-icon>
+            <span>内容生成</span>
+          </el-menu-item>
           <el-sub-menu index="1">
             <template #title>
               <el-icon><Menu /></el-icon>
               <span>信息管理</span>
             </template>
-            <el-menu-item index="/manager/notice">系统公告</el-menu-item>
             <el-menu-item index="/manager/category">非遗分类管理</el-menu-item>
-            <el-menu-item index="/manager/heritage">非遗信息管理</el-menu-item
-            ><el-menu-item index="/manager/activity">非遗活动管理</el-menu-item>
+            <el-menu-item index="/manager/heritage">非遗信息管理</el-menu-item>
+            <el-menu-item index="/manager/activity">非遗活动管理</el-menu-item>
+            <el-menu-item index="/manager/enroll">活动审核管理</el-menu-item>
+            <el-menu-item index="/manager/video">非遗视频管理</el-menu-item>
+            <el-menu-item index="/manager/goods">非遗商品管理</el-menu-item>
+            <el-menu-item index="/manager/order">商品订单管理</el-menu-item>
+            <el-menu-item index="/manager/logistics">物流管理</el-menu-item>
+            <el-menu-item index="/manager/comment">评论管理</el-menu-item>
           </el-sub-menu>
           <el-sub-menu index="2">
+            <template #title>
+              <el-icon><Menu /></el-icon>
+              <span>系统管理</span>
+            </template>
+            <el-menu-item index="/manager/notice">系统公告</el-menu-item>
+            <el-menu-item index="/manager/carousel">轮播图管理</el-menu-item>
+            <el-menu-item index="/manager/feedback">系统反馈管理</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="3">
             <template #title>
               <el-icon><Menu /></el-icon>
               <span>用户管理</span>

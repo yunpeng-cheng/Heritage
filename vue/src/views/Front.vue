@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div style="background-color: aliceblue">
     <div class="front-header">
       <div class="front-header-left">
         <img src="@/assets/imgs/logo.png" alt="" />
@@ -12,7 +12,14 @@
           mode="horizontal"
         >
           <el-menu-item index="/front/home">首页</el-menu-item>
-          <el-menu-item></el-menu-item>
+          <el-menu-item index="/front/heritage">非遗信息</el-menu-item>
+          <el-menu-item index="/front/video">非遗视频</el-menu-item>
+          <el-menu-item index="/front/activity">非遗活动</el-menu-item>
+          <el-menu-item index="/front/goods">非遗商城</el-menu-item>
+          <el-menu-item index="/front/notice">系统公告</el-menu-item>
+          <el-menu-item index="/front/aiqa">AI问答</el-menu-item>
+          <!-- <el-menu-item index="/front/userfeedback">意见反馈</el-menu-item>
+          <el-menu-item index="/front/person">个人中心</el-menu-item> -->
         </el-menu>
       </div>
       <div class="front-header-right">
@@ -49,6 +56,7 @@
     <div class="main-body">
       <RouterView @updateUser="updateUser" />
     </div>
+    <Footer />
   </div>
 </template>
 
@@ -63,11 +71,11 @@ const data = reactive({
   top: "",
   noticeData: [],
 });
-//判断登录角色是否为普通用户，如果不是则跳转到登录页面
-if (data.user.role !== "USER") {
-  ElMessage.error("您没有权限访问此页面");
-  router.push("/login");
-}
+// //判断登录角色是否为普通用户，如果是管理员则跳转到登录页面
+// if (data.user.role === "ADMIN") {
+//   ElMessage.error("您没有权限访问此页面");
+//   router.push("/login");
+// }
 
 const logout = () => {
   localStorage.removeItem("xm-user");

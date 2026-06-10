@@ -1,5 +1,19 @@
 <template>
-  <div style="width: 40%; margin: 20px auto; min-height: 100vh">
+  <div style="width: 60%; margin: 20px auto; min-height: 100vh">
+    <!-- 导航菜单 -->
+    <el-card shadow="never" class="nav-card" style="margin-bottom: 20px">
+      <el-menu :default-active="activeMenu" mode="horizontal" router>
+        <el-menu-item index="/front/person">个人信息</el-menu-item>
+        <el-menu-item index="/front/orderlist">我的订单</el-menu-item>
+        <el-menu-item index="/front/usercollect">我的收藏</el-menu-item>
+        <el-menu-item index="/front/userenroll">我的报名</el-menu-item>
+        <el-menu-item index="/front/address">我的地址</el-menu-item>
+        <el-menu-item index="/front/userfeedback">我的反馈</el-menu-item>
+        <el-menu-item index="/front/password">修改密码</el-menu-item>
+      </el-menu>
+    </el-card>
+
+    <!-- 个人信息表单 -->
     <el-form
       class="card"
       ref="user"
@@ -42,14 +56,20 @@
 </template>
 
 <script setup>
-import { reactive } from "vue";
+import { reactive, computed } from "vue";
 import request from "@/utils/request.js";
 import { ElMessage } from "element-plus";
+import router from "@/router/index.js";
 
 const baseUrl = import.meta.env.VITE_BASE_URL;
 
 const data = reactive({
   user: JSON.parse(localStorage.getItem("xm-user") || "{}"),
+});
+
+// 计算当前活跃菜单
+const activeMenu = computed(() => {
+  return router.currentRoute.value.path;
 });
 
 const handleFileUpload = (res) => {

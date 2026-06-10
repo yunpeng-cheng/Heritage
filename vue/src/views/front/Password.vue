@@ -1,5 +1,8 @@
 <template>
   <div style="width: 30%; margin: 20px auto; min-height: 100vh">
+    <!-- 返回按钮 -->
+    <BackButton text="返回" />
+
     <el-form
       class="card"
       ref="formRef"
@@ -42,6 +45,7 @@ import { reactive, ref } from "vue";
 import request from "@/utils/request.js";
 import { ElMessage } from "element-plus";
 import router from "@/router/index.js";
+import BackButton from "@/components/BackButton.vue";
 
 const formRef = ref();
 
