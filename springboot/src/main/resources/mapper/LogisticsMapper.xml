@@ -1,0 +1,105 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.LogisticsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Logistics">
+        select * from `logistics`
+        <where>
+            <if test="orderId != null">
+                and order_id = #{orderId}
+            </if>
+            <if test="logisticsNo != null">
+                and logistics_no like concat('%', #{logisticsNo}, '%')
+            </if>
+            <if test="logisticsStatus != null">
+                and logistics_status = #{logisticsStatus}
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <insert id="insert" parameterType="com.example.entity.Logistics" useGeneratedKeys="true" keyProperty="id">
+        insert into `logistics`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">order_id,</if>
+            <if test="logisticsCompany != null">logistics_company,</if>
+            <if test="logisticsNo != null">logistics_no,</if>
+            <if test="logisticsStatus != null">logistics_status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">#{orderId},</if>
+            <if test="logisticsCompany != null">#{logisticsCompany},</if>
+            <if test="logisticsNo != null">#{logisticsNo},</if>
+            <if test="logisticsStatus != null">#{logisticsStatus},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Logistics">
+        update `logistics`
+        <set>
+            <if test="orderId != null">
+                order_id = #{orderId},
+            </if>
+            <if test="logisticsCompany != null">
+                logistics_company = #{logisticsCompany},
+            </if>
+            <if test="logisticsNo != null">
+                logistics_no = #{logisticsNo},
+            </if>
+            <if test="logisticsStatus != null">
+                logistics_status = #{logisticsStatus},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectPage" resultType="com.example.entity.Logistics">
+        select logistics.*, heritage_order.order_no as orderNo
+        from `logistics`
+        left join heritage_order on heritage_order.id = logistics.order_id
+        <where>
+            <if test="orderNo != null">
+                heritage_order.order_no like concat('%', #{orderNo}, '%')
+            </if>
+            <if test="orderNo != null and logisticsNo != null">
+                AND
+            </if>
+            <if test="logisticsNo != null">
+                logistics.logistics_no like concat('%', #{logisticsNo}, '%')
+            </if>
+        </where>
+        order by logistics.id desc
+        limit #{pageSize} offset #{offset}
+    </select>
+
+    <select id="selectCount" resultType="java.lang.Integer">
+        select count(*)
+        from `logistics`
+        left join heritage_order on heritage_order.id = logistics.order_id
+        <where>
+            <if test="orderNo != null">
+                heritage_order.order_no like concat('%', #{orderNo}, '%')
+            </if>
+            <if test="orderNo != null and logisticsNo != null">
+                AND
+            </if>
+            <if test="logisticsNo != null">
+                logistics.logistics_no like concat('%', #{logisticsNo}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByOrderId" resultType="com.example.entity.Logistics">
+        select * from `logistics` where order_id = #{orderId}
+    </select>
+
+</mapper>

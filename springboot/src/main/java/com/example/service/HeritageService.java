@@ -1,7 +1,11 @@
 package com.example.service;
 
+import com.example.entity.Account;
+import com.example.entity.Collect;
 import com.example.entity.Heritage;
+import com.example.mapper.CollectMapper;
 import com.example.mapper.HeritageMapper;
+import com.example.utils.TokenUtils;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import jakarta.annotation.Resource;
@@ -14,6 +18,8 @@ import java.util.List;
 
         @Resource
         private HeritageMapper heritageMapper;
+        @Resource
+        private CollectMapper collectMapper;
 
         public void add(Heritage heritage) {
             heritage.setTime(java.time.LocalDateTime.now());
@@ -26,6 +32,7 @@ import java.util.List;
         }
 
         public void deleteById(Integer id) {
+
             heritageMapper.deleteById(id);
         }
 
@@ -49,5 +56,19 @@ import java.util.List;
             return PageInfo.of(list);
         }
 
+        public Heritage selectById(Integer id) {
+            Account currentUser = TokenUtils.getCurrentUser();
+            Heritage heritage = heritageMapper.selectById(id);
+            // 只有当用户已登录时才检查收藏状态
+            if (currentUser != null) {
+                Collect collect = collectMapper.selectByHeritageIdAndUserId(id, currentUser.getId());
+                heritage.setUserCollect(collect != null);
+            } else {
+                heritage.setUserCollect(false);
+            }
+            heritageMapper.updateReadCount(id);
+            return heritage;
+
+        }
     }
 

@@ -19,6 +19,9 @@ public interface UserMapper {
     @Select("select * from `user` where username = #{username}")
     User selectByUsername(String username);
 
+    @Select("select * from `user` where phone = #{phone}")
+    User selectByPhone(String phone);
+
     List<User> selectAll(User user);
 
 }

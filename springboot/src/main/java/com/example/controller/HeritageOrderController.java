@@ -8,6 +8,7 @@ import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+//import jakarta.validation.Valid;
 /**
  * 非遗分类Controller
  */
@@ -25,7 +26,7 @@ public class HeritageOrderController {
     @PostMapping("/add")
     public Result add(@RequestBody HeritageOrder heritageOrder) {
         heritageOrderService.add(heritageOrder);
-        return Result.success();
+        return Result.success(heritageOrder);
     }
 
     /**
@@ -41,7 +42,7 @@ public class HeritageOrderController {
      * 单个删除
      */
     @DeleteMapping("/delete/{id}")
-    public Result delete(@PathVariable Integer id) {
+    public Result delete(@PathVariable Long id) {
         heritageOrderService.deleteById(id);
         return Result.success();
     }
@@ -50,7 +51,7 @@ public class HeritageOrderController {
      * 批量删除
      */
     @DeleteMapping("/delete/batch")
-    public Result delete(@RequestBody List<Integer> ids) {
+    public Result delete(@RequestBody List<Long> ids) {
         heritageOrderService.deleteBatch(ids);
         return Result.success();
     }
@@ -58,9 +59,18 @@ public class HeritageOrderController {
     /**
      * 单个查询
      */
-    @GetMapping("/selectById/{id}")
-    public Result selectById(@PathVariable Integer id) {
+    @GetMapping("/selectById")
+    public Result selectById(@RequestParam Long id) {
         HeritageOrder heritageOrder = heritageOrderService.selectById(id);
+        return Result.success(heritageOrder);
+    }
+
+    /**
+     * 单个查询（订单编号）
+     */
+    @GetMapping("/selectByOrderNo/{orderNo}")
+    public Result selectByOrderNo(@PathVariable Long orderNo) {
+        HeritageOrder heritageOrder = heritageOrderService.selectByOrderNo(orderNo);
         return Result.success(heritageOrder);
     }
 
@@ -78,8 +88,8 @@ public class HeritageOrderController {
      */
     @GetMapping("/selectPage")
     public Result selectPage(HeritageOrder heritageOrder,
-                             @RequestParam(defaultValue = "1") Integer pageNum,
-                             @RequestParam(defaultValue = "10") Integer pageSize) {
+            @RequestParam(defaultValue = "1") Integer pageNum,
+            @RequestParam(defaultValue = "10") Integer pageSize) {
         PageInfo<HeritageOrder> pageInfo = heritageOrderService.selectPage(heritageOrder, pageNum, pageSize);
         return Result.success(pageInfo);
     }

@@ -1,0 +1,84 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.HeritageMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Heritage">
+        select heritage.*, category.name as categoryName from `heritage`
+        left join category on heritage.category_id = category.id
+        <where>
+            <if test="heritageName != null"> and heritage.heritage_name like concat('%', #{heritageName}, '%')</if>
+        </where>
+        order by heritage.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `heritage`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Heritage" useGeneratedKeys="true">
+        insert into `heritage`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="heritageName != null">heritage_name,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="description != null">description,</if>
+            <if test="img != null">img,</if>
+            <if test="content != null">content,</if>
+            <if test="readCount != null">read_count,</if>
+            <if test="status != null">status,</if>
+            <if test="time != null">time,</if>
+
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="heritageName != null">#{heritageName},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="description != null">#{description},</if>
+            <if test="img != null">#{img},</if>
+            <if test="content != null">#{content},</if>
+            <if test="readCount != null">#{readCount},</if>
+            <if test="status != null">#{status},</if>
+            <if test="time != null">#{time},</if>
+        </trim>
+
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Heritage">
+        update `heritage`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="heritageName != null">
+                heritage_name = #{heritageName},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="readCount != null">
+                read_count = #{readCount},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+        </set>
+        where id = #{id}
+
+    </update>
+
+</mapper>

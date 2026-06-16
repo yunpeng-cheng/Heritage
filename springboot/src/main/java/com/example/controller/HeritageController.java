@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * 非遗分类Controller
+ * 非遗信息Controller
  */
 
 @RestController
@@ -56,27 +56,25 @@ public class HeritageController {
         return Result.success();
     }
 
-    /**
-     * 单个查询查名字
-     */
+    /**单个查询查名字*/
     @GetMapping("/selectByName/{name}")
     public Result selectByName(@PathVariable String name) {
         List<Heritage> list = heritageService.selectByName(name);
         return Result.success(list);
     }
-
-    /**
-     * 查询所有
-     */
+    /**单个查询查ID*/
+    @GetMapping("/selectById/{id}")
+    public Result selectById(@PathVariable Integer id) {
+        Heritage heritage = heritageService.selectById(id);
+        return Result.success(heritage);
+    }
+    /** 查询所有*/
     @GetMapping("/selectAll")
     public Result selectAll(Heritage heritage) {
         List<Heritage> list = heritageService.selectAll(heritage);
         return Result.success(list);
     }
-
-    /**
-     * 分页查询
-     */
+    /** 分页查询*/
     @GetMapping("/selectPage")
     public Result selectPage(Heritage heritage,
                              @RequestParam(defaultValue = "1") Integer pageNum,

@@ -30,16 +30,18 @@ public class JWTInterceptor implements HandlerInterceptor {
     private UserService userService;
 
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
+            throws Exception {
         // 1. 从http请求标头里面拿到token
         String token = request.getHeader(Constants.TOKEN);
         if (ObjectUtil.isNull(token)) {
             // 如果没拿到，那么再从请求参数里拿一次
-            request.getParameter(Constants.TOKEN);
+            token = request.getParameter(Constants.TOKEN);
         }
         // 2. 开始执行认证
         if (ObjectUtil.isNull(token)) {
-            throw new CustomException(ResultCodeEnum.TOKEN_INVALID_ERROR);
+            // token为空，直接通过，让后续的业务逻辑处理
+            return true;
         }
         Account account = null;
         try {
@@ -56,7 +58,7 @@ public class JWTInterceptor implements HandlerInterceptor {
         } catch (Exception e) {
             throw new CustomException(ResultCodeEnum.TOKEN_CHECK_ERROR);
         }
-        // 根据token里面携带的用户ID去对应的角色表查询  没查到 所有报了这个“用户不存在”错误
+        // 根据token里面携带的用户ID去对应的角色表查询 没查到 所有报了这个“用户不存在”错误
         if (ObjectUtil.isNull(account)) {
             // 用户不存在
             throw new CustomException(ResultCodeEnum.TOKEN_CHECK_ERROR);
@@ -64,7 +66,7 @@ public class JWTInterceptor implements HandlerInterceptor {
         try {
             // 通过用户的密码作为密钥再次验证token的合法性
             JWTVerifier jwtVerifier = JWT.require(Algorithm.HMAC256(account.getPassword())).build();
-            jwtVerifier.verify(token);  // 验证token
+            jwtVerifier.verify(token); // 验证token
         } catch (JWTVerificationException e) {
             // 用户不存在
             throw new CustomException(ResultCodeEnum.TOKEN_CHECK_ERROR);

@@ -1,0 +1,112 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.GoodsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Goods">
+        select goods.*,heritage.heritage_name as heritageName from `goods`
+        left join heritage on goods.heritage_id = heritage.id
+        <where>
+            <if test="name != null and name != ''"> and `goods`.`name` like concat('%', #{name}, '%')</if>
+            <if test="heritageName != null and heritageName != ''"> and `heritage`.`heritage_name` like concat('%', #{heritageName}, '%')</if>
+             <if test="goodsCode != null and goodsCode != ''"> and `goods`.`goods_code` = #{goodsCode}</if>
+        </where>
+
+        order by goods.id desc
+    </select>
+    <select id="selectPageForUser" resultType="com.example.entity.Goods">
+        select goods.*,heritage.heritage_name as heritageName from `goods`
+        left join heritage on goods.heritage_id = heritage.id
+        <where>
+            and goods.status = 0
+            <if test="name != null and name != ''"> and `goods`.`name` like concat('%', #{name}, '%')</if>
+            <if test="heritageName != null and heritageName != ''"> and `heritage`.`heritage_name` like concat('%', #{heritageName}, '%')</if>
+
+        </where>
+
+        order by goods.id desc
+    </select>
+    <delete id="deleteById">
+        delete from `goods`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Goods" useGeneratedKeys="true">
+        insert into `goods`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="goodsCode != null">goods_code,</if>
+            <if test="name != null">name,</if>
+            <if test="heritageId != null">heritage_id,</if>
+            <if test="coverImg != null">cover_img,</if>
+            <if test="price != null">price,</if>
+            <if test="stock != null">stock,</if>
+            <if test="description != null">description,</if>
+            <if test="content != null">content,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="goodsCode != null">#{goodsCode},</if>
+            <if test="name != null">#{name},</if>
+            <if test="heritageId != null">#{heritageId},</if>
+            <if test="coverImg != null">#{coverImg},</if>
+            <if test="price != null">#{price},</if>
+            <if test="stock != null">#{stock},</if>
+            <if test="description != null">#{description},</if>
+            <if test="content != null">#{content},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Goods">
+        update `goods`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="goodsCode != null">
+                goods_code = #{goodsCode},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="heritageId != null">
+                heritage_id = #{heritageId},
+            </if>
+            <if test="coverImg != null">
+                cover_img = #{coverImg},
+            </if>
+            <if test="price != null">
+                price = #{price},
+            </if>
+            <if test="stock != null">
+                stock = #{stock},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+        </set>
+        where id = #{id}
+
+    </update>
+
+</mapper>

@@ -4,54 +4,140 @@
 <mapper namespace="com.example.mapper.HeritageOrderMapper">
 
     <select id="selectAll" resultType="com.example.entity.HeritageOrder">
-        select * from `heritageOrder`
+        select  heritage_order.*,user.name as userName,
+        goods.name as goodsName,goods.cover_img as goodsCover,goods.price as goodsPrice,
+        address.receiver_name as receiverName,address.receiver_phone as receiverPhone,
+        address.address_infor as receiverAddress from `heritage_order`
+           left join  user on user.id = heritage_order.user_id
+           left join goods on goods.id = heritage_order.goods_id
+           left join address on address.id = heritage_order.address_id
         <where>
-            <if test="name != null"> and name like concat('%', #{name}, '%')</if>
+            <if test="userId != null">
+                and heritage_order.user_id = #{userId}
+            </if>
+            <if test="orderNo != null">
+                and heritage_order.order_no like concat('%', #{orderNo}, '%')
+            </if>
+            <if test="orderStatus != null">
+                and heritage_order.order_status = #{orderStatus}
+            </if>
         </where>
         order by id desc
-    </select>
+                </select>
 
     <delete id="deleteById">
-        delete from `heritageOrder`
+        delete from `heritage_order`
         where id = #{id}
     </delete>
 
-    <insert id="insert" parameterType="com.example.entity.HeritageOrder" useGeneratedKeys="true">
-        insert into `heritageOrder`
+    <insert id="insert" parameterType="com.example.entity.HeritageOrder" useGeneratedKeys="true" keyProperty="id">
+        insert into `heritage_order`
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">id,</if>
-            <if test="name != null">name,</if>
-            <if test="img != null">img,</if>
-            <if test="description != null">description,</if>
+            <if test="orderNo != null">order_no,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="goodsId != null">goods_id,</if>
+            <if test="addressId != null">address_id,</if>
+            <if test="address != null">address,</if>
+            <if test="goodsName != null">goods_name,</if>
+            <if test="goodsCover != null">goods_cover,</if>
+            <if test="goodsPrice != null">goods_price,</if>
+            <if test="buyNum != null">buy_num,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="payStatus != null">pay_status,</if>
+            <if test="payTime != null">pay_time,</if>
+            <if test="orderStatus != null">order_status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
         </trim>
         values
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
-            <if test="name != null">#{name},</if>
-            <if test="img != null">#{img},</if>
-            <if test="description != null">#{description},</if>
+            <if test="orderNo != null">#{orderNo},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="goodsId != null">#{goodsId},</if>
+            <if test="addressId != null">#{addressId},</if>
+            <if test="address != null">#{address},</if>
+            <if test="goodsName != null">#{goodsName},</if>
+            <if test="goodsCover != null">#{goodsCover},</if>
+            <if test="goodsPrice != null">#{goodsPrice},</if>
+            <if test="buyNum != null">#{buyNum},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="payStatus != null">#{payStatus},</if>
+            <if test="payTime != null">#{payTime},</if>
+            <if test="orderStatus != null">#{orderStatus},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
         </trim>
 
     </insert>
 
     <update id="updateById" parameterType="com.example.entity.HeritageOrder">
-        update `heritageOrder`
+        update `heritage_order`
         <set>
             <if test="id != null">
                 id = #{id},
             </if>
-            <if test="name != null">
-                name = #{name},
+            <if test="orderNo != null">
+                order_no = #{orderNo},
             </if>
-            <if test="img != null">
-                img = #{img},
+            <if test="userId != null">
+                user_id = #{userId},
             </if>
-            <if test="description != null">
-                description = #{description},
+            <if test="goodsId != null">
+                goods_id = #{goodsId},
+            </if>
+            <if test="addressId != null">
+                address_id = #{addressId},
+            </if>
+            <if test="address != null">
+                address = #{address},
+            </if>
+            <if test="goodsName != null">
+                goods_name = #{goodsName},
+            </if>
+            <if test="goodsCover != null">
+                goods_cover = #{goodsCover},
+            </if>
+            <if test="goodsPrice != null">
+                goods_price = #{goodsPrice},
+            </if>
+            <if test="buyNum != null">
+                buy_num = #{buyNum},
+            </if>
+            <if test="totalAmount != null">
+                total_amount = #{totalAmount},
+            </if>
+            <if test="payStatus != null">
+                pay_status = #{payStatus},
+            </if>
+            <if test="payTime != null">
+                pay_time = #{payTime},
+            </if>
+            <if test="orderStatus != null">
+                order_status = #{orderStatus},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
             </if>
         </set>
         where id = #{id}
 
+
+    </update>
+
+    <!-- 批量更新订单状态 -->
+    <update id="batchUpdateStatus">
+        update `heritage_order`
+        set order_status = #{status},
+            update_time = NOW()
+        where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
     </update>
 
 </mapper>

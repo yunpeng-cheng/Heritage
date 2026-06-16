@@ -64,6 +64,14 @@ public class ActivityController {
         List<Activity> list = activityService.selectByName(name);
         return Result.success(list);
     }
+    /**
+     * 单个查询查名字
+     */
+    @GetMapping("/selectById/{id}")
+    public Result selectById(@PathVariable Integer id) {
+        Activity activity = activityService.selectById(id);
+        return Result.success(activity);
+    }
 
     /**
      * 查询所有

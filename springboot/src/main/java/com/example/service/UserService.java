@@ -4,11 +4,10 @@ import cn.hutool.core.util.ObjectUtil;
 import com.example.common.Constants;
 import com.example.common.enums.ResultCodeEnum;
 import com.example.common.enums.RoleEnum;
-import com.example.entity.Account;
 import com.example.entity.User;
 import com.example.exception.CustomException;
 import com.example.mapper.UserMapper;
-import com.example.utils.TokenUtils;
+import com.example.utils.ValidationUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import jakarta.annotation.Resource;
@@ -26,9 +25,12 @@ public class UserService {
     private UserMapper userMapper;
 
     public void add(User user) {
-        User dbuser = userMapper.selectByUsername(user.getUsername());
-        if (ObjectUtil.isNotNull(dbuser)) {
-            throw new CustomException(ResultCodeEnum.USER_EXIST_ERROR);
+        // 验证参数
+        if (ObjectUtil.isNull(user)) {
+            throw new CustomException(ResultCodeEnum.PARAM_ERROR);
+        }
+        if (ObjectUtil.isEmpty(user.getUsername())) {
+            throw new CustomException(ResultCodeEnum.PARAM_LOST_ERROR);
         }
         if (ObjectUtil.isEmpty(user.getPassword())) {
             user.setPassword(Constants.USER_DEFAULT_PASSWORD);
@@ -36,6 +38,28 @@ public class UserService {
         if (ObjectUtil.isEmpty(user.getName())) {
             user.setName(user.getUsername());
         }
+        
+        // 验证用户名格式
+        if (!ValidationUtil.validateUsername(user.getUsername())) {
+            throw new CustomException("400", "用户名格式错误，4-20位字母、数字、下划线，不能以数字开头");
+        }
+        
+        // 验证密码格式
+        if (!ValidationUtil.validatePassword(user.getPassword())) {
+            throw new CustomException("400", "密码格式错误，8-16位，包含字母和数字");
+        }
+        
+        // 验证姓名格式
+        if (!ValidationUtil.validateName(user.getName())) {
+            throw new CustomException("400", "姓名格式错误，2-20位中文、英文或数字");
+        }
+        
+        // 检查用户是否存在
+        User dbuser = userMapper.selectByUsername(user.getUsername());
+        if (ObjectUtil.isNotNull(dbuser)) {
+            throw new CustomException(ResultCodeEnum.USER_EXIST_ERROR);
+        }
+        
         user.setRole(RoleEnum.USER.name());
         userMapper.insert(user);
     }
@@ -66,38 +90,6 @@ public class UserService {
         PageHelper.startPage(pageNum, pageSize);
         List<User> list = userMapper.selectAll(user);
         return PageInfo.of(list);
-    }
-
-    /**
-     * 登录
-     */
-    public User login(Account account) {
-        User dbuser = userMapper.selectByUsername(account.getUsername());
-        if (ObjectUtil.isNull(dbuser)) {
-            throw new CustomException(ResultCodeEnum.USER_NOT_EXIST_ERROR);
-        }
-        if (!dbuser.getPassword().equals(account.getPassword())) {
-            throw new CustomException(ResultCodeEnum.USER_ACCOUNT_ERROR);
-        }
-        // 生成token
-        String token = TokenUtils.createToken(dbuser.getId() + "-" + dbuser.getRole(), dbuser.getPassword());
-        dbuser.setToken(token);
-        return dbuser;
-    }
-
-    /**
-     * 修改密码
-     */
-    public void updatePassword(Account account) {
-        User dbuser = userMapper.selectByUsername(account.getUsername());
-        if (ObjectUtil.isNull(dbuser)) {
-            throw new CustomException(ResultCodeEnum.USER_NOT_EXIST_ERROR);
-        }
-        if (!account.getPassword().equals(dbuser.getPassword())) {
-            throw new CustomException(ResultCodeEnum.PARAM_PASSWORD_ERROR);
-        }
-        dbuser.setPassword(account.getNewPassword());
-        userMapper.updateById(dbuser);
     }
 
 }

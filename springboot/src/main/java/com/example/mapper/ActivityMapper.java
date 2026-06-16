@@ -40,5 +40,13 @@ public interface ActivityMapper {
      * @return 受影响行数
      */
     int updateStatusToEnded(@Param("now") LocalDateTime now);
+
+    /**
+     * 根据id查询活动
+     * @param id
+     * @return
+     */
+    @Select("select * from `activity` where id = #{id}")
+    Activity selectById(Integer id);
 }
 

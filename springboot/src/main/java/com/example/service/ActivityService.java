@@ -74,5 +74,9 @@ public class ActivityService {
      */
     @Transactional(rollbackFor = Exception.class)
     public int updateStatusToEnded(LocalDateTime now){return activityMapper.updateStatusToEnded(now);};
+
+    public Activity selectById(Integer id) {
+        return activityMapper.selectById(id);
+    }
 }
 

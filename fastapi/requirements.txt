@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langchain
+openai
+faiss-cpu
+pydantic
+python-dotenv
+langchain-openai
+langchain-community
+langchain-text-splitters
+dashscope
+
+
