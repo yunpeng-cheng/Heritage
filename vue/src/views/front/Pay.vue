@@ -160,7 +160,9 @@ const data = reactive({
 });
 
 // 检查是否是支付成功后的回调
-const isPaySuccess = router.currentRoute.value.query.paySuccess === "true" || router.currentRoute.value.query.pay_success === "true";
+const isPaySuccess =
+  router.currentRoute.value.query.paySuccess === "true" ||
+  router.currentRoute.value.query.pay_success === "true";
 
 // 基础变量
 const loading = ref(true); // 页面加载状态

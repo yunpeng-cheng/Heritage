@@ -26,14 +26,14 @@ public class EnrollService {
 
     @Resource
     private EnrollMapper enrollMapper;
-    @ Resource
+    @Resource
     private ActivityMapper activityMapper;
 
     public void add(Enroll enroll) {
-        //查询是否已报名
+        // 查询是否已报名
         Enroll enroll1 = enrollMapper.selectByUserIdAndActivityId(enroll.getUserId(), enroll.getActivityId());
         if (enroll1 != null) {
-            throw new CustomException( "500","已报名过该活动");
+            throw new CustomException("500", "已报名过该活动");
         }
         enroll.setTime(java.time.LocalDateTime.now());
         enroll.setStatus("待审核");
@@ -91,19 +91,19 @@ public class EnrollService {
         if (activity == null) {
             throw new CustomException("500", "活动不存在");
         }
-        
+
         // 查询该活动的报名记录
         Enroll enroll = new Enroll();
         enroll.setActivityId(activityId);
         List<Enroll> enrollList = enrollMapper.selectAll(enroll);
-        
+
         // 创建Excel工作簿
         XSSFWorkbook workbook = new XSSFWorkbook();
         XSSFSheet sheet = workbook.createSheet(activity.getName() + "报名名单");
-        
+
         // 创建表头
         XSSFRow headerRow = sheet.createRow(0);
-        String[] headers = {"序号", "活动名称", "用户名称", "姓名", "联系方式", "报名时间", "审核状态", "审核原因"};
+        String[] headers = { "序号", "活动名称", "用户名称", "姓名", "联系方式", "报名时间", "审核状态", "审核原因" };
         for (int i = 0; i < headers.length; i++) {
             XSSFCell cell = headerRow.createCell(i);
             cell.setCellValue(headers[i]);
@@ -122,7 +122,7 @@ public class EnrollService {
             style.setFont(font);
             cell.setCellStyle(style);
         }
-        
+
         // 填充数据
         for (int i = 0; i < enrollList.size(); i++) {
             Enroll e = enrollList.get(i);
@@ -136,16 +136,17 @@ public class EnrollService {
             row.createCell(6).setCellValue(e.getStatus());
             row.createCell(7).setCellValue(e.getReason() != null ? e.getReason() : "");
         }
-        
+
         // 自动调整列宽
         for (int i = 0; i < headers.length; i++) {
             sheet.autoSizeColumn(i);
         }
-        
+
         // 设置响应头
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        response.setHeader("Content-Disposition", "attachment; filename=" + URLEncoder.encode(activity.getName() + "报名名单.xlsx", "UTF-8"));
-        
+        response.setHeader("Content-Disposition",
+                "attachment; filename=" + URLEncoder.encode(activity.getName() + "报名名单.xlsx", "UTF-8"));
+
         // 输出Excel文件
         OutputStream outputStream = response.getOutputStream();
         workbook.write(outputStream);

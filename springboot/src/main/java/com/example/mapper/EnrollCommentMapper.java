@@ -12,22 +12,22 @@ public interface EnrollCommentMapper {
      * 插入评价
      */
     int insert(EnrollComment comment);
-    
+
     /**
      * 根据活动ID查询评价
      */
     List<EnrollComment> selectByActivityId(@Param("activityId") Integer activityId);
-    
+
     /**
      * 根据用户ID查询评价
      */
     List<EnrollComment> selectByUserId(@Param("userId") Integer userId);
-    
+
     /**
      * 根据报名ID查询评价
      */
     EnrollComment selectByEnrollId(@Param("enrollId") Integer enrollId);
-    
+
     /**
      * 根据活动ID和用户ID查询评价
      */

@@ -20,7 +20,6 @@ public interface LogisticsMapper {
     @Select("select * from `logistics` where id = #{id}")
     Logistics selectById(Integer id);
 
-
     Logistics selectByOrderId(Long orderId);
 
     List<Logistics> selectAll(Logistics logistics);
@@ -28,15 +27,15 @@ public interface LogisticsMapper {
     /**
      * 分页查询
      */
-    List<Logistics> selectPage(@Param("pageNum") Integer pageNum, 
-                             @Param("pageSize") Integer pageSize, 
-                             @Param("orderNo") String orderNo, 
-                             @Param("logisticsNo") String logisticsNo, 
-                             @Param("offset") Integer offset);
+    List<Logistics> selectPage(@Param("pageNum") Integer pageNum,
+            @Param("pageSize") Integer pageSize,
+            @Param("orderNo") String orderNo,
+            @Param("logisticsNo") String logisticsNo,
+            @Param("offset") Integer offset);
 
     /**
      * 查询总数
      */
-    Integer selectCount(@Param("orderNo") String orderNo, 
-                      @Param("logisticsNo") String logisticsNo);
+    Integer selectCount(@Param("orderNo") String orderNo,
+            @Param("logisticsNo") String logisticsNo);
 }
