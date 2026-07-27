@@ -47,11 +47,6 @@ env/
 venv/
 ENV/
 
-# Database
-*.db
-*.sqlite
-*.sqlite3
-
 # Logs
 *.log
 logs/
@@ -104,10 +99,3 @@ springboot/mvnw.cmd
 vue/node_modules/
 vue/dist/
 
-# FastAPI
-fastapi/__pycache__/
-fastapi/app/__pycache__/
-fastapi/app/api/__pycache__/
-fastapi/app/services/__pycache__/
-fastapi/app/utils/__pycache__/
-fastapi/vector_db/
